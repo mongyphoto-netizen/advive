@@ -320,11 +320,11 @@ function finishSim() {
         }).catch(err => console.error(err));
         
         loadingScreen.classList.remove('active');
-        showResult(pct, levelTitle);
+        showResult();
     }, 1500);
 }
 
-function showResult(pct, levelTitle) {
+function showResult() {
     resultScreen.classList.add('active');
     
     const sumScore = totalScores.EMP + totalScores.EXP + totalScores.REF + totalScores.POW;
