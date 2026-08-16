@@ -163,6 +163,7 @@ let scores = {
     observer: 0,
     coach: 0
 };
+let userAnswers = [];
 
 let currentQuestion = 0;
 
@@ -230,6 +231,7 @@ function startQuiz() {
     
     // Reset scores
     scores = { enforcer: 0, rescuer: 0, observer: 0, coach: 0 };
+    userAnswers = []; // Reset answers array
     
     showQuestion();
 }
@@ -273,13 +275,15 @@ function showQuestion() {
         const btn = document.createElement('button');
         btn.className = 'option-btn';
         btn.textContent = opt.text;
-        btn.addEventListener('click', () => selectOption(opt.type));
+        btn.addEventListener('click', () => selectOption(opt.type, opt.text));
         optionsContainer.appendChild(btn);
     });
 }
 
-function selectOption(type) {
+function selectOption(type, text) {
     scores[type]++;
+    // เก็บข้อความตัวเลือกแรก 20 ตัวอักษร
+    userAnswers.push(`ข้อ${currentQuestion + 1}: ${text.substring(0, 30)}...`);
     
     currentQuestion++;
     
@@ -329,7 +333,8 @@ function showResult() {
         emp: "-",
         exp: "-",
         ref: "-",
-        pow: "-"
+        pow: "-",
+        answers: userAnswers.join("\n")
     };
     
     fetch("https://script.google.com/macros/s/AKfycbz6fRh3Igap6kNipJCJP1P1OwyAKUZZCMBwzkGDwDVkPD3-R-EeIcw2I-4h2Vqr8j0Crg/exec", {

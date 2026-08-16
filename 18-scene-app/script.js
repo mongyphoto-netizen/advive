@@ -189,6 +189,7 @@ let totalScores = {
 };
 let currentScene = 0;
 let radarChartInstance = null;
+let userAnswers = [];
 
 const startScreen = document.getElementById('start-screen');
 const simScreen = document.getElementById('sim-screen');
@@ -222,6 +223,7 @@ function startSim() {
     simScreen.classList.add('active');
     currentScene = 0;
     totalScores = { EMP: 0, EXP: 0, REF: 0, POW: 0 };
+    userAnswers = [];
     renderScene();
 }
 
@@ -253,16 +255,19 @@ function renderScene() {
         const btn = document.createElement('button');
         btn.className = 'option-btn';
         btn.textContent = opt.text;
-        btn.addEventListener('click', () => handleSelection(opt.scores));
+        btn.addEventListener('click', () => handleSelection(opt.scores, opt.text));
         optionsContainer.appendChild(btn);
     });
 }
 
-function handleSelection(scores) {
+function handleSelection(scores, text) {
     totalScores.EMP += scores.EMP;
     totalScores.EXP += scores.EXP;
     totalScores.REF += scores.REF;
     totalScores.POW += scores.POW;
+    
+    // เก็บข้อความตัวเลือกแรก 30 ตัวอักษร
+    userAnswers.push(`ฉาก${currentScene + 1}: ${text.substring(0, 30)}...`);
     
     currentScene++;
     
@@ -299,7 +304,8 @@ function finishSim() {
             emp: totalScores.EMP,
             exp: totalScores.EXP,
             ref: totalScores.REF,
-            pow: totalScores.POW
+            pow: totalScores.POW,
+            answers: userAnswers.join("\n")
         };
 
         fetch("https://script.google.com/macros/s/AKfycbz6fRh3Igap6kNipJCJP1P1OwyAKUZZCMBwzkGDwDVkPD3-R-EeIcw2I-4h2Vqr8j0Crg/exec", {
