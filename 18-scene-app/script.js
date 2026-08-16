@@ -305,14 +305,14 @@ function finishSim() {
             exp: totalScores.EXP,
             ref: totalScores.REF,
             pow: totalScores.POW,
-            answers: userAnswers.join("\n")
+            answers: userAnswers // ส่งเป็น Array แทนการนำมาต่อกัน
         };
 
         fetch("https://script.google.com/macros/s/AKfycbz6fRh3Igap6kNipJCJP1P1OwyAKUZZCMBwzkGDwDVkPD3-R-EeIcw2I-4h2Vqr8j0Crg/exec", {
             method: "POST",
             mode: "no-cors",
             headers: {
-                "Content-Type": "text/plain"
+                "Content-Type": "text/plain;charset=utf-8"
             },
             body: JSON.stringify(payload)
         }).then(() => {
