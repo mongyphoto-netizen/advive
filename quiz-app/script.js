@@ -319,6 +319,30 @@ function showResult() {
     // Populate result data
     const res = resultData[highestType];
     
+    // Send data to Google Sheets
+    const userName = document.getElementById('user-name').value || "ไม่ระบุชื่อ";
+    const payload = {
+        appName: "Quiz (15 ข้อ)",
+        name: userName,
+        level: res.title,
+        score: max, // Raw score out of 15
+        emp: "-",
+        exp: "-",
+        ref: "-",
+        pow: "-"
+    };
+    
+    fetch("https://script.google.com/macros/s/AKfycbz6fRh3Igap6kNipJCJP1P1OwyAKUZZCMBwzkGDwDVkPD3-R-EeIcw2I-4h2Vqr8j0Crg/exec", {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+            "Content-Type": "text/plain"
+        },
+        body: JSON.stringify(payload)
+    }).then(() => {
+        console.log("Quiz Data sent");
+    }).catch(err => console.error(err));
+    
     document.getElementById('result-title').textContent = res.title;
     document.getElementById('result-title').style.color = res.color;
     document.getElementById('result-icon').textContent = res.icon;

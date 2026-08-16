@@ -279,12 +279,46 @@ function finishSim() {
     loadingScreen.classList.add('active');
     
     setTimeout(() => {
+        // Send data to Google Sheets
+        const userName = document.getElementById('user-name').value || "ไม่ระบุชื่อ";
+        const sumScore = totalScores.EMP + totalScores.EXP + totalScores.REF + totalScores.POW;
+        const maxScore = 180;
+        const pct = Math.round((sumScore / maxScore) * 100);
+        
+        let levelTitle = "";
+        if (pct >= 85) levelTitle = "Master Counselor";
+        else if (pct >= 70) levelTitle = "Empathetic Guide";
+        else if (pct >= 55) levelTitle = "Directive Advisor";
+        else levelTitle = "Authoritative Mentor";
+
+        const payload = {
+            appName: "18-Scene",
+            name: userName,
+            level: levelTitle,
+            score: pct,
+            emp: totalScores.EMP,
+            exp: totalScores.EXP,
+            ref: totalScores.REF,
+            pow: totalScores.POW
+        };
+
+        fetch("https://script.google.com/macros/s/AKfycbz6fRh3Igap6kNipJCJP1P1OwyAKUZZCMBwzkGDwDVkPD3-R-EeIcw2I-4h2Vqr8j0Crg/exec", {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "text/plain"
+            },
+            body: JSON.stringify(payload)
+        }).then(() => {
+            console.log("Data sent");
+        }).catch(err => console.error(err));
+        
         loadingScreen.classList.remove('active');
-        showResult();
+        showResult(pct, levelTitle);
     }, 1500);
 }
 
-function showResult() {
+function showResult(pct, levelTitle) {
     resultScreen.classList.add('active');
     
     const sumScore = totalScores.EMP + totalScores.EXP + totalScores.REF + totalScores.POW;
