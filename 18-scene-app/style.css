@@ -1,0 +1,379 @@
+:root {
+    --primary: #0ea5e9;
+    --primary-dark: #0284c7;
+    --bg-main: #f0f9ff;
+    --bg-card: #ffffff;
+    --text-main: #334155;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --student-bubble: #e0f2fe;
+    --teacher-option-hover: #f8fafc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Sarabun', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.app-container {
+    background-color: var(--bg-card);
+    width: 100%;
+    max-width: 700px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(14, 165, 233, 0.1);
+    overflow: hidden;
+    position: relative;
+    min-height: 600px;
+}
+
+.screen {
+    display: none;
+    padding: 40px 30px;
+    animation: fadeIn 0.4s ease-in-out;
+    height: 100%;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Typography */
+h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    text-align: center;
+    color: var(--primary-dark);
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+/* Start Screen */
+.header-icon {
+    font-size: 70px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.instructions-box {
+    background-color: #f1f5f9;
+    padding: 15px 20px;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary);
+    margin-bottom: 30px;
+}
+.instructions-box p {
+    text-align: left;
+    margin-bottom: 0;
+    font-size: 15px;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 15px 24px;
+    font-size: 18px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(14, 165, 233, 0.3);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    margin-top: 20px;
+}
+
+.btn-outline:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+/* Sim Screen */
+.top-bar {
+    margin-bottom: 20px;
+}
+
+.progress-container {
+    width: 100%;
+    height: 6px;
+    background-color: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--primary);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.scene-counter {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-align: right;
+    font-weight: 600;
+}
+
+.scene-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+    text-align: left;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.scene-image-container {
+    width: 100%;
+    height: 180px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#scene-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.chat-box {
+    margin-bottom: 30px;
+}
+
+.message {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.student-message .avatar {
+    font-size: 30px;
+    margin-right: 15px;
+    background-color: var(--bg-main);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.bubble {
+    background-color: var(--student-bubble);
+    padding: 16px 20px;
+    border-radius: 0 16px 16px 16px;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.bubble p {
+    text-align: left;
+    margin-bottom: 0;
+    font-size: 17px;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.instruction-text {
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.option-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    background-color: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--text-main);
+    line-height: 1.5;
+}
+
+.option-btn:hover {
+    border-color: var(--primary);
+    background-color: var(--teacher-option-hover);
+    transform: translateX(5px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* Loading Screen */
+.loader {
+    width: 60px;
+    height: 60px;
+    border: 6px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 60px auto 30px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Result Screen */
+.result-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.score-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: conic-gradient(var(--primary) 0%, var(--primary) 85%, var(--border) 85%, var(--border) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+    position: relative;
+}
+
+.score-circle::before {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-color: white;
+    border-radius: 50%;
+}
+
+#total-score-pct {
+    position: relative;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.result-level {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.result-desc {
+    color: var(--text-muted);
+    font-size: 16px;
+    padding: 0 20px;
+}
+
+.chart-section {
+    background-color: #f8fafc;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+}
+
+.chart-section h3 {
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: var(--text-main);
+}
+
+.radar-container {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.legend-box {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.legend-box p {
+    font-size: 13px;
+    margin-bottom: 0;
+    background-color: white;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+}
+
+.feedback-section {
+    background-color: #fffbeb; /* Light yellow warning */
+    border-left: 4px solid #fbbf24;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.feedback-section h4 {
+    margin-bottom: 8px;
+    color: #b45309;
+}
+
+.feedback-section p {
+    text-align: left;
+    margin-bottom: 0;
+    color: #78350f;
+    font-size: 15px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .screen { padding: 25px 20px; }
+    h1 { font-size: 24px; }
+    .score-circle { width: 100px; height: 100px; }
+    .score-circle::before { width: 80px; height: 80px; }
+    #total-score-pct { font-size: 24px; }
+}

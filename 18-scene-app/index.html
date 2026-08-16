@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 18-Scene Counseling Journey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js for Radar Chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="header-icon">💬</div>
+            <h1>The 18-Scene Counseling Journey</h1>
+            <p>จำลองสถานการณ์ให้คำปรึกษานักศึกษา 18 ฉากต่อเนื่อง เพื่อประเมินทักษะทางจิตวิทยา 4 มิติ (Empathy, Exploration, Reflection, Empowerment)</p>
+            <div class="instructions-box">
+                <p><strong>คำแนะนำ:</strong> ในแต่ละฉาก ให้อ่านสิ่งที่นักศึกษาพูด และเลือก "คำตอบ" ที่คุณคิดว่าเหมาะสมที่สุด (ไม่มีข้อถูกผิดร้อยเปอร์เซ็นต์ แต่ละคำตอบจะสะท้อนทักษะที่ต่างกัน)</p>
+            </div>
+            <button id="start-btn" class="btn btn-primary">เริ่มการจำลองสถานการณ์</button>
+        </div>
+
+        <!-- Simulation Screen -->
+        <div id="sim-screen" class="screen">
+            <div class="top-bar">
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <div class="scene-counter" id="scene-counter">ฉากที่ 1 / 18</div>
+            </div>
+            
+            <h2 id="scene-title" class="scene-title">ชื่อฉาก</h2>
+            
+            <div class="scene-image-container">
+                <img id="scene-image" src="" alt="ภาพประกอบฉาก">
+            </div>
+            
+            <!-- Chat Interface -->
+            <div class="chat-box">
+                <div class="message student-message">
+                    <div class="avatar">👨‍🎓</div>
+                    <div class="bubble">
+                        <p id="student-text">ข้อความของนักศึกษาจะแสดงที่นี่...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="options-area">
+                <p class="instruction-text">เลือกคำตอบของคุณ:</p>
+                <div id="options-container" class="options-container">
+                    <!-- Options injected by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen">
+            <div class="loader"></div>
+            <h3>กำลังวิเคราะห์ทักษะของคุณ...</h3>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <div class="result-header">
+                <h3>ผลการประเมินทักษะการให้คำปรึกษา</h3>
+                <div class="score-circle">
+                    <span id="total-score-pct">0%</span>
+                </div>
+                <h1 id="result-level" class="result-level">Master Counselor</h1>
+                <p id="result-desc" class="result-desc">คำอธิบายระดับ</p>
+            </div>
+
+            <div class="chart-section">
+                <h3>การวิเคราะห์ทักษะ 4 มิติ (Radar Chart)</h3>
+                <div class="radar-container">
+                    <canvas id="skillRadarChart"></canvas>
+                </div>
+                <div class="legend-box">
+                    <p><strong>EMP:</strong> ความเห็นอกเห็นใจ (Empathy)</p>
+                    <p><strong>EXP:</strong> การสำรวจ (Exploration)</p>
+                    <p><strong>REF:</strong> การสะท้อนอารมณ์ (Reflection)</p>
+                    <p><strong>POW:</strong> การเสริมพลัง (Empowerment)</p>
+                </div>
+            </div>
+
+            <div class="feedback-section" id="feedback-section">
+                <!-- Feedback injected by JS based on lowest score -->
+            </div>
+
+            <button id="restart-btn" class="btn btn-outline">ทดสอบอีกครั้ง</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
